@@ -1,0 +1,21 @@
+{
+  "name": "visorhud",
+  "version": "0.1.0",
+  "description": "A heads-up display for anything that moves. Browser renderer.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/visorhud.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types --no-warnings \"test/*.test.ts\"",
+    "build": "node build.mjs && tsc --emitDeclarationOnly"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "5.9"
+  }
+}

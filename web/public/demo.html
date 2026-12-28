@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>visorHUD demo</title>
+<meta name="claude:search" content="Live demo of visorHUD, an open-source heads-up display for drones, rovers and robots. A simulated vehicle flies over fields while the viewer switches off its sensors, link or video and watches the display mark old data as stale and then remove it.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #0f1a15; color: #e9f5ed;
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  form { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 10px 16px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { float: left; padding: 0 6px 0 0; color: #a9c2b3; font-size: 15px; }
+  button { min-height: 44px; padding: 0 14px; border: 1px solid #456152; border-radius: 4px; background: #1a2a22; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+  button:hover { background: #24392f; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+  [data-kind][aria-pressed=true] { background: #b8ffd0; border-color: #b8ffd0; color: #0b1a12; }
+  [data-break][aria-pressed=true] { background: #ff5a4d; border-color: #ff5a4d; color: #1a0503; }
+  @media (max-width: 600px) { button { padding: 0 10px; font-size: 14px; } form { padding: 8px; gap: 8px 14px; } }
+</style>
+</head>
+<body>
+<canvas role="img" aria-label="Simulated camera view with a heads-up display on top"></canvas>
+<form onsubmit="return false">
+  <h1>visorHUD</h1>
+  <fieldset><legend>Simulated</legend>
+    <button type="button" data-kind="drone" aria-pressed="true">Drone</button>
+    <button type="button" data-kind="rover" aria-pressed="false">Rover</button>
+  </fieldset>
+  <fieldset><legend>Break it</legend>
+    <button type="button" data-break="attitude" aria-pressed="false">Stop attitude</button>
+    <button type="button" data-break="gps" aria-pressed="false">Stop position</button>
+    <button type="button" data-break="delay" aria-pressed="false">Delay link 1.2 s</button>
+    <button type="button" data-break="link" aria-pressed="false">Cut link</button>
+    <button type="button" data-break="video" aria-pressed="false">Freeze video</button>
+  </fieldset>
+</form>
+<script type="module">
+/*DEMO_JS*/
+</script>
+</body>
+</html>
