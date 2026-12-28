@@ -1,0 +1,21 @@
+{
+  "visorhud": 1,
+  "name": "Ground rover",
+  "widgets": [
+    { "type": "targets", "anchor": "bottom", "y": 150, "w": 200, "h": 50 },
+    { "type": "compass", "anchor": "top", "y": 16, "w": 560, "h": 90, "options": { "span": 120 } },
+    { "type": "warnings", "anchor": "top", "y": 118, "w": 600, "h": 120 },
+    { "type": "status", "anchor": "top-left", "x": 40, "y": 28, "w": 220, "h": 60 },
+    { "type": "gps", "anchor": "top-right", "x": 40, "y": 28, "w": 220, "h": 56 },
+    { "type": "readout", "anchor": "bottom", "x": -170, "y": 38, "w": 130, "h": 56,
+      "options": { "field": "velocity.ground", "label": "SPEED", "unit": "km/h", "scale": 3.6, "decimals": 1 } },
+    { "type": "readout", "anchor": "bottom", "x": 0, "y": 38, "w": 110, "h": 56,
+      "options": { "field": "attitude.pitch", "label": "PITCH", "unit": "°", "decimals": 0, "caution_above": 20, "caution_below": -20 } },
+    { "type": "readout", "anchor": "bottom", "x": 150, "y": 38, "w": 110, "h": 56,
+      "options": { "field": "attitude.roll", "label": "ROLL", "unit": "°", "decimals": 0, "caution_above": 20, "caution_below": -20 } },
+    { "type": "readout", "anchor": "bottom", "x": 300, "y": 38, "w": 130, "h": 56,
+      "options": { "field": "custom.motor_temp", "label": "MOTOR", "unit": "°C", "caution_above": 80 } },
+    { "type": "battery", "anchor": "bottom-left", "x": 40, "y": 30, "w": 240, "h": 64 },
+    { "type": "minimap", "anchor": "bottom-right", "x": 40, "y": 24, "w": 190, "h": 222 }
+  ]
+}

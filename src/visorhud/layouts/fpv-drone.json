@@ -1,0 +1,22 @@
+{
+  "visorhud": 1,
+  "name": "FPV drone",
+  "widgets": [
+    { "type": "horizon", "anchor": "center", "w": 760, "h": 560, "options": { "fov": 50, "step": 10 } },
+    { "type": "targets", "anchor": "bottom", "y": 150, "w": 200, "h": 50 },
+    { "type": "compass", "anchor": "top", "y": 16, "w": 560, "h": 90, "options": { "span": 90 } },
+    { "type": "warnings", "anchor": "top", "y": 118, "w": 600, "h": 120 },
+    { "type": "tape", "anchor": "left", "x": 60, "w": 120, "h": 380,
+      "options": { "field": "velocity.ground", "label": "SPEED", "unit": "m/s", "side": "left", "step": 5, "span": 30, "decimals": 1 } },
+    { "type": "tape", "anchor": "right", "x": 60, "w": 120, "h": 380,
+      "options": { "field": "position.alt_rel", "label": "ALT", "unit": "m", "side": "right", "step": 10, "span": 80 } },
+    { "type": "status", "anchor": "top-left", "x": 40, "y": 28, "w": 220, "h": 60 },
+    { "type": "gps", "anchor": "top-right", "x": 40, "y": 28, "w": 220, "h": 56 },
+    { "type": "battery", "anchor": "bottom-left", "x": 40, "y": 30, "w": 240, "h": 64 },
+    { "type": "readout", "anchor": "bottom-left", "x": 370, "y": 38, "w": 110, "h": 56,
+      "options": { "field": "link.quality", "label": "LINK", "unit": "%", "caution_below": 50 } },
+    { "type": "readout", "anchor": "bottom-right", "x": 270, "y": 38, "w": 130, "h": 56,
+      "options": { "field": "velocity.climb", "label": "CLIMB", "unit": "m/s", "decimals": 1, "align": "right" } },
+    { "type": "minimap", "anchor": "bottom-right", "x": 40, "y": 24, "w": 190, "h": 222 }
+  ]
+}
