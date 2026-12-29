@@ -8,6 +8,7 @@ export type Entries = Record<string, [value: unknown, stampMs: number]>;
 export const DEFAULT_LIMITS: Limits = {
   attitude: [500, 2000],
   heading: [500, 2000],
+  local: [1000, 4000],
   position: [2000, 6000],
   velocity: [1000, 4000],
   battery: [5000, 15000],
