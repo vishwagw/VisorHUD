@@ -8,6 +8,7 @@ stops arriving becomes stale. `None`/`null`, NaN and infinity mean "no data" and
 | `attitude` | `roll` (deg, right side down is positive), `pitch` (deg, nose up is positive) | 0.5 s | 2 s |
 | `heading` | `deg` (0 to 360, clockwise from north), or just a number | 0.5 s | 2 s |
 | `position` | `lat`, `lon` (deg), `alt_msl`, `alt_rel` (m) | 2 s | 6 s |
+| `local` | `x`, `y` (m from the start), `yaw` (deg, counter-clockwise, 0 along x). For robots without GPS | 1 s | 4 s |
 | `velocity` | `ground`, `air`, `climb` (m/s, up is positive) | 1 s | 4 s |
 | `battery` | `percent`, `voltage` (V), `current` (A) | 5 s | 15 s |
 | `link` | `quality` (%), `latency_ms` | 3 s | 10 s |

@@ -3,7 +3,7 @@
 A heads-up display for anything that moves: drones, rovers, boats, robot arms.
 It draws over live video in the browser, so there is nothing to install on the viewing device.
 
-**Status: 0.1, alpha.** Tested with simulated data and generated MAVLink packets. Not yet flown.
+**Status: 0.2, alpha.** Tested with simulated data, generated MAVLink packets and a made-up ROS 2 robot. Not yet used on real hardware.
 visorHUD is an aid, not a certified instrument. Do not rely on it for safety.
 
 ## Start
@@ -31,6 +31,17 @@ or `visorhud mavlink udpin:0.0.0.0:14550`, or `visorhud mavlink /dev/ttyUSB0 --b
 visorHUD only listens. It never sends anything to the vehicle, so it cannot ask for data either:
 over a serial link the autopilot must already be streaming (ArduPilot: the `SRx_` or `MAVx_` rate parameters).
 Only one program can listen on port 14550. Close QGroundControl or forward to a second port.
+
+### ROS 2
+
+```bash
+source /opt/ros/jazzy/setup.bash
+visorhud ros2
+```
+
+It finds the common topics by itself (odometry, IMU, battery, GPS, camera, detections, diagnostics, MAVROS) and prints
+which topic feeds which field. Add your own with `--map /arm/force=custom.grip_force`.
+[How to install it next to ROS, and all options](docs/ros2.md).
 
 ### Your own robot
 
@@ -81,6 +92,7 @@ What it cannot detect: a sensor that keeps sending the same wrong value.
 ## More
 
 - [State format](docs/state-format.md): every field, its unit and its time limit
+- [ROS 2](docs/ros2.md): topics, options, and what is left out on purpose
 - [Layouts](docs/layouts.md): move things around, make your own
 - [Widgets](docs/widgets.md): add a new kind of display
 - [Contributing](CONTRIBUTING.md)

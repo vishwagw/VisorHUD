@@ -1,7 +1,7 @@
 # Layouts
 
 A layout is a JSON file. Use it with `visorhud demo --layout my-layout.json` or `visorhud.start(layout="my-layout.json")`.
-Built in: `fpv-drone` and `rover` (see `src/visorhud/layouts/`).
+Built in: `fpv-drone`, `rover` and `robot` (no GPS) (see `src/visorhud/layouts/`).
 
 ```json
 {
@@ -32,7 +32,7 @@ Built in: `fpv-drone` and `rover` (see `src/visorhud/layouts/`).
 | `gps` | fix, satellites, hdop | |
 | `targets` | boxes from `detections`; its own place is only used for the "lost" flag | |
 | `warnings` | your warnings, worst first | |
-| `minimap` | track and way home, north up, no map tiles | |
+| `minimap` | track and way home, north up, no map tiles | `frame`: `"local"` draws metres from the start, for robots without GPS |
 
 The horizon only lines up with the real one if `fov` matches your camera, the camera points straight ahead,
 and the widget is at `center`.

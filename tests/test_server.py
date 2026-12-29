@@ -106,7 +106,7 @@ def test_layouts(hud, tmp_path):
     f.write_text('{"visorhud": 1, "widgets": []}')
     with Hud(port=0, layout=f).start() as h:
         assert "layout=custom" in h.url and run(status(h, "/layouts/custom.json")) == 200
-    with pytest.raises(ValueError, match="fpv-drone, rover"):
+    with pytest.raises(ValueError, match="fpv-drone, robot, rover"):
         Hud(layout="nope")
 
 

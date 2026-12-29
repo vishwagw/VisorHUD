@@ -41,12 +41,13 @@
 </form>
 <script type="module">
 // <define:__LAYOUTS__>
-var define_LAYOUTS_default = { "fpv-drone": { visorhud: 1, name: "FPV drone", widgets: [{ type: "horizon", anchor: "center", w: 760, h: 560, options: { fov: 50, step: 10 } }, { type: "targets", anchor: "bottom", y: 150, w: 200, h: 50 }, { type: "compass", anchor: "top", y: 16, w: 560, h: 90, options: { span: 90 } }, { type: "warnings", anchor: "top", y: 118, w: 600, h: 120 }, { type: "tape", anchor: "left", x: 60, w: 120, h: 380, options: { field: "velocity.ground", label: "SPEED", unit: "m/s", side: "left", step: 5, span: 30, decimals: 1 } }, { type: "tape", anchor: "right", x: 60, w: 120, h: 380, options: { field: "position.alt_rel", label: "ALT", unit: "m", side: "right", step: 10, span: 80 } }, { type: "status", anchor: "top-left", x: 40, y: 28, w: 220, h: 60 }, { type: "gps", anchor: "top-right", x: 40, y: 28, w: 220, h: 56 }, { type: "battery", anchor: "bottom-left", x: 40, y: 30, w: 240, h: 64 }, { type: "readout", anchor: "bottom-left", x: 370, y: 38, w: 110, h: 56, options: { field: "link.quality", label: "LINK", unit: "%", caution_below: 50 } }, { type: "readout", anchor: "bottom-right", x: 270, y: 38, w: 130, h: 56, options: { field: "velocity.climb", label: "CLIMB", unit: "m/s", decimals: 1, align: "right" } }, { type: "minimap", anchor: "bottom-right", x: 40, y: 24, w: 190, h: 222 }] }, rover: { visorhud: 1, name: "Ground rover", widgets: [{ type: "targets", anchor: "bottom", y: 150, w: 200, h: 50 }, { type: "compass", anchor: "top", y: 16, w: 560, h: 90, options: { span: 120 } }, { type: "warnings", anchor: "top", y: 118, w: 600, h: 120 }, { type: "status", anchor: "top-left", x: 40, y: 28, w: 220, h: 60 }, { type: "gps", anchor: "top-right", x: 40, y: 28, w: 220, h: 56 }, { type: "readout", anchor: "bottom", x: -170, y: 38, w: 130, h: 56, options: { field: "velocity.ground", label: "SPEED", unit: "km/h", scale: 3.6, decimals: 1 } }, { type: "readout", anchor: "bottom", x: 0, y: 38, w: 110, h: 56, options: { field: "attitude.pitch", label: "PITCH", unit: "°", decimals: 0, caution_above: 20, caution_below: -20 } }, { type: "readout", anchor: "bottom", x: 150, y: 38, w: 110, h: 56, options: { field: "attitude.roll", label: "ROLL", unit: "°", decimals: 0, caution_above: 20, caution_below: -20 } }, { type: "readout", anchor: "bottom", x: 300, y: 38, w: 130, h: 56, options: { field: "custom.motor_temp", label: "MOTOR", unit: "°C", caution_above: 80 } }, { type: "battery", anchor: "bottom-left", x: 40, y: 30, w: 240, h: 64 }, { type: "minimap", anchor: "bottom-right", x: 40, y: 24, w: 190, h: 222 }] } };
+var define_LAYOUTS_default = { "fpv-drone": { visorhud: 1, name: "FPV drone", widgets: [{ type: "horizon", anchor: "center", w: 760, h: 560, options: { fov: 50, step: 10 } }, { type: "targets", anchor: "bottom", y: 150, w: 200, h: 50 }, { type: "compass", anchor: "top", y: 16, w: 560, h: 90, options: { span: 90 } }, { type: "warnings", anchor: "top", y: 118, w: 600, h: 120 }, { type: "tape", anchor: "left", x: 60, w: 120, h: 380, options: { field: "velocity.ground", label: "SPEED", unit: "m/s", side: "left", step: 5, span: 30, decimals: 1 } }, { type: "tape", anchor: "right", x: 60, w: 120, h: 380, options: { field: "position.alt_rel", label: "ALT", unit: "m", side: "right", step: 10, span: 80 } }, { type: "status", anchor: "top-left", x: 40, y: 28, w: 220, h: 60 }, { type: "gps", anchor: "top-right", x: 40, y: 28, w: 220, h: 56 }, { type: "battery", anchor: "bottom-left", x: 40, y: 30, w: 240, h: 64 }, { type: "readout", anchor: "bottom-left", x: 370, y: 38, w: 110, h: 56, options: { field: "link.quality", label: "LINK", unit: "%", caution_below: 50 } }, { type: "readout", anchor: "bottom-right", x: 270, y: 38, w: 130, h: 56, options: { field: "velocity.climb", label: "CLIMB", unit: "m/s", decimals: 1, align: "right" } }, { type: "minimap", anchor: "bottom-right", x: 40, y: 24, w: 190, h: 222 }] }, robot: { visorhud: 1, name: "Robot without GPS", widgets: [{ type: "targets", anchor: "bottom", y: 150, w: 200, h: 50 }, { type: "warnings", anchor: "top", y: 24, w: 800, h: 160 }, { type: "battery", anchor: "bottom-left", x: 40, y: 30, w: 240, h: 64 }, { type: "readout", anchor: "bottom", x: -150, y: 38, w: 130, h: 56, options: { field: "velocity.ground", label: "SPEED", unit: "m/s", decimals: 2 } }, { type: "readout", anchor: "bottom", x: 0, y: 38, w: 110, h: 56, options: { field: "attitude.pitch", label: "PITCH", unit: "°", caution_above: 20, caution_below: -20 } }, { type: "readout", anchor: "bottom", x: 150, y: 38, w: 110, h: 56, options: { field: "attitude.roll", label: "ROLL", unit: "°", caution_above: 20, caution_below: -20 } }, { type: "minimap", anchor: "bottom-right", x: 40, y: 24, w: 190, h: 222, options: { frame: "local" } }] }, rover: { visorhud: 1, name: "Ground rover", widgets: [{ type: "targets", anchor: "bottom", y: 150, w: 200, h: 50 }, { type: "compass", anchor: "top", y: 16, w: 560, h: 90, options: { span: 120 } }, { type: "warnings", anchor: "top", y: 118, w: 600, h: 120 }, { type: "status", anchor: "top-left", x: 40, y: 28, w: 220, h: 60 }, { type: "gps", anchor: "top-right", x: 40, y: 28, w: 220, h: 56 }, { type: "readout", anchor: "bottom", x: -170, y: 38, w: 130, h: 56, options: { field: "velocity.ground", label: "SPEED", unit: "km/h", scale: 3.6, decimals: 1 } }, { type: "readout", anchor: "bottom", x: 0, y: 38, w: 110, h: 56, options: { field: "attitude.pitch", label: "PITCH", unit: "°", decimals: 0, caution_above: 20, caution_below: -20 } }, { type: "readout", anchor: "bottom", x: 150, y: 38, w: 110, h: 56, options: { field: "attitude.roll", label: "ROLL", unit: "°", decimals: 0, caution_above: 20, caution_below: -20 } }, { type: "readout", anchor: "bottom", x: 300, y: 38, w: 130, h: 56, options: { field: "custom.motor_temp", label: "MOTOR", unit: "°C", caution_above: 80 } }, { type: "battery", anchor: "bottom-left", x: 40, y: 30, w: 240, h: 64 }, { type: "minimap", anchor: "bottom-right", x: 40, y: 24, w: 190, h: 222 }] } };
 
 // src/store.ts
 var DEFAULT_LIMITS = {
   attitude: [500, 2e3],
   heading: [500, 2e3],
+  local: [1e3, 4e3],
   position: [2e3, 6e3],
   velocity: [1e3, 4e3],
   battery: [5e3, 15e3],
@@ -543,39 +544,45 @@ function toLocal(lat, lon, lat0, lon0) {
 }
 defineWidget("minimap", {
   label: () => "POSITION",
-  needs: () => ["position.lat", "position.lon"],
-  optional: ["heading.deg", "home.lat", "home.lon"],
-  draw({ pen, box, values, memory }) {
+  // "frame": "local" is for robots without GPS: metres from where they started.
+  needs: (o) => o.frame === "local" ? ["local.x", "local.y"] : ["position.lat", "position.lon"],
+  optional: ["heading.deg", "home.lat", "home.lon", "local.yaw"],
+  draw({ pen, box, options, values, memory }) {
     const { ctx, s } = pen;
-    const lat = num(values["position.lat"]), lon = num(values["position.lon"]);
+    const local = options.frame === "local";
+    const lat = num(values[local ? "local.y" : "position.lat"]), lon = num(values[local ? "local.x" : "position.lon"]);
+    const metres = (a, b, a0, b0) => local ? [a - a0, b - b0] : toLocal(a, b, a0, b0);
     const r = Math.min(box.w, box.h) / 2, cx = box.x + box.w / 2, cy = box.y + r;
     const disc = new Path2D();
     disc.arc(cx, cy, r, 0, 7);
     pen.fill(disc, "rgba(0, 16, 10, 0.55)");
     pen.stroke(disc, 2, pen.color, pen.stale ? [6, 6] : []);
-    pen.text("N", cx, box.y + 14 * s, { size: 16, align: "center", bold: true });
+    if (!local) pen.text("N", cx, box.y + 14 * s, { size: 16, align: "center", bold: true });
     if (lat === null || lon === null) {
       pen.text(NO_DATA, cx, cy, { align: "center" });
       return;
     }
     const trail = memory.trail ??= [];
+    if (pen.stale) memory.gap = true;
     const last = trail.at(-1);
-    if (!pen.stale && (!last || Math.hypot(...toLocal(lat, lon, last[0], last[1])) > 0.5)) {
-      trail.push([lat, lon]);
+    if (!pen.stale && (!last || Math.hypot(...metres(lat, lon, last[0], last[1])) > (local ? 0.1 : 0.5))) {
+      trail.push([lat, lon, !!memory.gap]);
+      memory.gap = false;
       if (trail.length > 600) trail.shift();
     }
-    const hLat = num(values["home.lat"]), hLon = num(values["home.lon"]);
-    const home = hLat !== null && hLon !== null ? toLocal(hLat, hLon, lat, lon) : null;
+    const hLat = local ? 0 : num(values["home.lat"]), hLon = local ? 0 : num(values["home.lon"]);
+    const home = hLat !== null && hLon !== null ? metres(hLat, hLon, lat, lon) : null;
     const dist = home ? Math.hypot(...home) : null;
-    const want = Math.max(15, (dist ?? 0) * 1.15);
-    const range = 2 ** Math.ceil(Math.log2(want / 15)) * 15;
+    const least = local ? 3 : 15;
+    const want = Math.max(least, (dist ?? 0) * 1.15);
+    const range = 2 ** Math.ceil(Math.log2(want / least)) * least;
     const k = (r - 6 * s) / range;
     ctx.save();
     ctx.clip(disc);
     const path = new Path2D();
     trail.forEach((p, i) => {
-      const [n, e] = toLocal(p[0], p[1], lat, lon);
-      if (i) path.lineTo(cx + e * k, cy - n * k);
+      const [n, e] = metres(p[0], p[1], lat, lon);
+      if (i && !p[2]) path.lineTo(cx + e * k, cy - n * k);
       else path.moveTo(cx + e * k, cy - n * k);
     });
     pen.stroke(path, 2, pen.color);
@@ -588,9 +595,10 @@ defineWidget("minimap", {
         l.lineTo(hx, hy);
         pen.stroke(l, 1, pen.color, [4, 6]);
       }
-      pen.text("H", hx, hy, { size: 18, align: "center", bold: true, color: pen.tint(COLORS.accent) });
+      pen.text(local ? "S" : "H", hx, hy, { size: 18, align: "center", bold: true, color: pen.tint(COLORS.accent) });
     }
-    const deg = num(values["heading.deg"]), me = new Path2D();
+    const yaw = num(values["local.yaw"]);
+    const deg = local ? yaw === null ? null : 90 - yaw : num(values["heading.deg"]), me = new Path2D();
     if (deg === null) me.arc(cx, cy, 5 * s, 0, 7);
     else {
       const a = deg * RAD, at = (f, q) => [cx + (Math.sin(a) * f + Math.cos(a) * q) * s, cy + (-Math.cos(a) * f + Math.sin(a) * q) * s];
@@ -602,7 +610,7 @@ defineWidget("minimap", {
     }
     pen.fill(me, pen.tint(COLORS.accent));
     pen.text(
-      dist === null ? "NO HOME SET" : `HOME ${dist < 1e3 ? dist.toFixed(0) + " m" : (dist / 1e3).toFixed(1) + " km"}`,
+      dist === null ? "NO HOME SET" : `${local ? "START" : "HOME"} ${dist < 1e3 ? dist.toFixed(local && dist < 10 ? 1 : 0) + " m" : (dist / 1e3).toFixed(1) + " km"}`,
       cx,
       box.y + 2 * r + 18 * s,
       { size: 18, align: "center" }

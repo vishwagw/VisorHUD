@@ -116,7 +116,15 @@ class Hud:
         """Read telemetry from a MAVLink source, e.g. ``udpin:0.0.0.0:14550``."""
         from .adapters.mavlink import MavlinkAdapter
 
-        adapter = MavlinkAdapter(self.state, url, **options)
+        return self._add(MavlinkAdapter(self.state, url, **options))
+
+    def connect_ros2(self, *topics: str, **options: Any) -> "Hud":
+        """Show a ROS 2 robot. Finds topics by itself, or name them. See docs/ros2.md."""
+        from .adapters.ros2 import Ros2Adapter
+
+        return self._add(Ros2Adapter(self.state, self._frames, topics, **options))
+
+    def _add(self, adapter: Any) -> "Hud":
         adapter.start()
         self._adapters.append(adapter)
         return self
