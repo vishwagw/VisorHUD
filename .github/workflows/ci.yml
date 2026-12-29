@@ -28,3 +28,18 @@ jobs:
         with: { python-version: "${{ matrix.python }}" }
       - run: pip install -e ".[mavlink,dev]"
       - run: python -m pytest
+  ros:
+    strategy:
+      matrix:
+        distro: [humble, jazzy]
+    runs-on: ubuntu-latest
+    container: "ros:${{ matrix.distro }}"
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y python3-venv ros-${{ matrix.distro }}-vision-msgs ros-${{ matrix.distro }}-mavros-msgs
+      - shell: bash
+        run: |
+          source /opt/ros/${{ matrix.distro }}/setup.bash
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/pip install -e ".[dev]"
+          .venv/bin/python -m pytest
