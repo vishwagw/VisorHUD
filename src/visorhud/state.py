@@ -22,6 +22,7 @@ FIELDS: dict[str, frozenset[str]] = {
     "gps": frozenset({"fix", "sats", "hdop"}),
     "status": frozenset({"mode", "armed"}),
     "home": frozenset({"lat", "lon"}),
+    "local": frozenset({"x", "y", "yaw"}),
 }
 #: Groups whose field names are up to the user.
 FREE_GROUPS = frozenset({"custom", "sim"})

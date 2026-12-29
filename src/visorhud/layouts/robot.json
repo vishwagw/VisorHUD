@@ -1,0 +1,16 @@
+{
+  "visorhud": 1,
+  "name": "Robot without GPS",
+  "widgets": [
+    { "type": "targets", "anchor": "bottom", "y": 150, "w": 200, "h": 50 },
+    { "type": "warnings", "anchor": "top", "y": 24, "w": 800, "h": 160 },
+    { "type": "battery", "anchor": "bottom-left", "x": 40, "y": 30, "w": 240, "h": 64 },
+    { "type": "readout", "anchor": "bottom", "x": -150, "y": 38, "w": 130, "h": 56,
+      "options": { "field": "velocity.ground", "label": "SPEED", "unit": "m/s", "decimals": 2 } },
+    { "type": "readout", "anchor": "bottom", "x": 0, "y": 38, "w": 110, "h": 56,
+      "options": { "field": "attitude.pitch", "label": "PITCH", "unit": "°", "caution_above": 20, "caution_below": -20 } },
+    { "type": "readout", "anchor": "bottom", "x": 150, "y": 38, "w": 110, "h": 56,
+      "options": { "field": "attitude.roll", "label": "ROLL", "unit": "°", "caution_above": 20, "caution_below": -20 } },
+    { "type": "minimap", "anchor": "bottom-right", "x": 40, "y": 24, "w": 190, "h": 222, "options": { "frame": "local" } }
+  ]
+}

@@ -134,6 +134,7 @@ function connect(hud, url) {
 var DEFAULT_LIMITS = {
   attitude: [500, 2e3],
   heading: [500, 2e3],
+  local: [1e3, 4e3],
   position: [2e3, 6e3],
   velocity: [1e3, 4e3],
   battery: [5e3, 15e3],
@@ -630,39 +631,45 @@ function toLocal(lat, lon, lat0, lon0) {
 }
 defineWidget("minimap", {
   label: () => "POSITION",
-  needs: () => ["position.lat", "position.lon"],
-  optional: ["heading.deg", "home.lat", "home.lon"],
-  draw({ pen, box, values, memory }) {
+  // "frame": "local" is for robots without GPS: metres from where they started.
+  needs: (o) => o.frame === "local" ? ["local.x", "local.y"] : ["position.lat", "position.lon"],
+  optional: ["heading.deg", "home.lat", "home.lon", "local.yaw"],
+  draw({ pen, box, options, values, memory }) {
     const { ctx, s } = pen;
-    const lat = num(values["position.lat"]), lon = num(values["position.lon"]);
+    const local = options.frame === "local";
+    const lat = num(values[local ? "local.y" : "position.lat"]), lon = num(values[local ? "local.x" : "position.lon"]);
+    const metres = (a, b, a0, b0) => local ? [a - a0, b - b0] : toLocal(a, b, a0, b0);
     const r = Math.min(box.w, box.h) / 2, cx = box.x + box.w / 2, cy = box.y + r;
     const disc = new Path2D();
     disc.arc(cx, cy, r, 0, 7);
     pen.fill(disc, "rgba(0, 16, 10, 0.55)");
     pen.stroke(disc, 2, pen.color, pen.stale ? [6, 6] : []);
-    pen.text("N", cx, box.y + 14 * s, { size: 16, align: "center", bold: true });
+    if (!local) pen.text("N", cx, box.y + 14 * s, { size: 16, align: "center", bold: true });
     if (lat === null || lon === null) {
       pen.text(NO_DATA, cx, cy, { align: "center" });
       return;
     }
     const trail = memory.trail ??= [];
+    if (pen.stale) memory.gap = true;
     const last = trail.at(-1);
-    if (!pen.stale && (!last || Math.hypot(...toLocal(lat, lon, last[0], last[1])) > 0.5)) {
-      trail.push([lat, lon]);
+    if (!pen.stale && (!last || Math.hypot(...metres(lat, lon, last[0], last[1])) > (local ? 0.1 : 0.5))) {
+      trail.push([lat, lon, !!memory.gap]);
+      memory.gap = false;
       if (trail.length > 600) trail.shift();
     }
-    const hLat = num(values["home.lat"]), hLon = num(values["home.lon"]);
-    const home = hLat !== null && hLon !== null ? toLocal(hLat, hLon, lat, lon) : null;
+    const hLat = local ? 0 : num(values["home.lat"]), hLon = local ? 0 : num(values["home.lon"]);
+    const home = hLat !== null && hLon !== null ? metres(hLat, hLon, lat, lon) : null;
     const dist = home ? Math.hypot(...home) : null;
-    const want = Math.max(15, (dist ?? 0) * 1.15);
-    const range = 2 ** Math.ceil(Math.log2(want / 15)) * 15;
+    const least = local ? 3 : 15;
+    const want = Math.max(least, (dist ?? 0) * 1.15);
+    const range = 2 ** Math.ceil(Math.log2(want / least)) * least;
     const k = (r - 6 * s) / range;
     ctx.save();
     ctx.clip(disc);
     const path = new Path2D();
     trail.forEach((p, i) => {
-      const [n, e] = toLocal(p[0], p[1], lat, lon);
-      if (i) path.lineTo(cx + e * k, cy - n * k);
+      const [n, e] = metres(p[0], p[1], lat, lon);
+      if (i && !p[2]) path.lineTo(cx + e * k, cy - n * k);
       else path.moveTo(cx + e * k, cy - n * k);
     });
     pen.stroke(path, 2, pen.color);
@@ -675,9 +682,10 @@ defineWidget("minimap", {
         l.lineTo(hx, hy);
         pen.stroke(l, 1, pen.color, [4, 6]);
       }
-      pen.text("H", hx, hy, { size: 18, align: "center", bold: true, color: pen.tint(COLORS.accent) });
+      pen.text(local ? "S" : "H", hx, hy, { size: 18, align: "center", bold: true, color: pen.tint(COLORS.accent) });
     }
-    const deg = num(values["heading.deg"]), me = new Path2D();
+    const yaw = num(values["local.yaw"]);
+    const deg = local ? yaw === null ? null : 90 - yaw : num(values["heading.deg"]), me = new Path2D();
     if (deg === null) me.arc(cx, cy, 5 * s, 0, 7);
     else {
       const a = deg * RAD, at = (f, q) => [cx + (Math.sin(a) * f + Math.cos(a) * q) * s, cy + (-Math.cos(a) * f + Math.sin(a) * q) * s];
@@ -689,7 +697,7 @@ defineWidget("minimap", {
     }
     pen.fill(me, pen.tint(COLORS.accent));
     pen.text(
-      dist === null ? "NO HOME SET" : `HOME ${dist < 1e3 ? dist.toFixed(0) + " m" : (dist / 1e3).toFixed(1) + " km"}`,
+      dist === null ? "NO HOME SET" : `${local ? "START" : "HOME"} ${dist < 1e3 ? dist.toFixed(local && dist < 10 ? 1 : 0) + " m" : (dist / 1e3).toFixed(1) + " km"}`,
       cx,
       box.y + 2 * r + 18 * s,
       { size: 18, align: "center" }
